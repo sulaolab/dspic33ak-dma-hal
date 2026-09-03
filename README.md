@@ -52,11 +52,13 @@ Current validation target:
 - Device: dsPIC33AK512MPS512
 - Compiler: XC-DSC v3.31.01
 - DFP: Microchip dsPIC33AK-MP DFP 1.3.185 or compatible
-- Validation projects:
-  - the upstream audio project — DMA channels 0..7 as the configured ping-pong substrate
+- Integration validation:
+  - [dspic33ak-audio-dsp-sonora](https://github.com/sulaolab/dspic33ak-audio-dsp-sonora)
+    — DMA channels 0..7 as the configured ping-pong substrate
     of the SPI/I2S/TDM audio transport (live WM8904 I2S/TDM loopback; the
     selected physical SPI bank determines the channel set)
-  - `dspic33ak-hal-starter` — DMA under the SPI1 TDM8 codec-less smoke demo
+  - [dspic33ak-hal-starter](https://github.com/sulaolab/dspic33ak-hal-starter)
+    — DMA under the SPI1 TDM8 codec-less smoke demo
 
 This HAL is validated as the DMA layer beneath those audio paths. It is the
 low-level building block; the ping-pong / block-streaming policy lives in the
@@ -122,7 +124,7 @@ src/
   nora_dma_dspic33ak.c          dsPIC33AK backend
   nora_dma_dspic33ak_fast.h     backend-private ISR fast path (exposes SFRs)
   nora_dma_dspic33ak_reg.h      backend-private register layer
-  README.md                     the module contract, as the upstream project states it
+  README.md                     the module contract
 ```
 
 `nora_dma.h` deliberately does **not** `#include <xc.h>`: including the contract
@@ -322,9 +324,8 @@ Also worth knowing, though neither needs an edit:
 - This repository does not include Microchip DFP header files.
 - This HAL is the DMA layer only; clock setup and peripheral (SPI/PWM/...) setup
   belong to the board/application and the consuming HALs.
-- This is the canonical DMA HAL used by
-  [nora-hal-dspic33ak-spi-i2s-tdm](https://github.com/sulaolab/nora-hal-dspic33ak-spi-i2s-tdm)
-  and vendored into the dsPIC33AK HAL starter and CMSIS-Driver SAI repositories.
+- This DMA HAL is used by
+  [nora-hal-dspic33ak-spi-i2s-tdm](https://github.com/sulaolab/nora-hal-dspic33ak-spi-i2s-tdm).
 
 ## License
 
